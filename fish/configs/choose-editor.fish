@@ -39,12 +39,26 @@ function _choose_editor
         return
     end
 
-    # Otherwise, open a new vscode instance maybe a good idea.
-    if test -n "$_flag_wait"
-        echo "code -n -w"
-    else
-        echo "code -n"
+    # Otherwise, open a new GUI editor if available.
+    if command -q code
+        if test -n "$_flag_wait"
+            echo "code -n -w"
+        else
+            echo "code -n"
+        end
+        return
     end
+
+    if command -q zeditor
+        if test -n "$_flag_wait"
+            echo "zeditor -n -w"
+        else
+            echo "zeditor -n"
+        end
+        return
+    end
+
+    echo $term_editor
 end
 
 # Set EDITOR
